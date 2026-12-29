@@ -115,7 +115,7 @@ btnReplay.addEventListener('click', (e) => {
 });
 
 function isInteractiveUi(target) {
-  return Boolean(target && target.closest('button, .blessing-card, #action-dock, #top-bar'));
+  return Boolean(target && target.closest('button, .blessing-editorial, #action-dock, #top-bar'));
 }
 
 function launchFromPointer(clientX, clientY) {
