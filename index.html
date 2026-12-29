@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="二〇二七元旦新年交互式三维烟花贺卡，献给亲爱的家人与挚友。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="二〇二七 · 新年快乐" />
+    <meta property="og:description" content="轻点拆封二〇二七元旦三维烟花祝福，愿新的一年家人安康、万事顺遂。" />
+    <meta name="theme-color" content="#040712" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a8262b'/%3E%3Crect x='6' y='6' width='52' height='52' rx='9' fill='none' stroke='%23ffe4a0' stroke-width='2.5' stroke-opacity='0.75'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23fff2d0' font-size='34' font-family='serif' font-weight='bold'%3E%E7%A6%8F%3C/text%3E%3C/svg%3E"
+    />
+    <title>二〇二七 · 新年快乐</title>
+  </head>
+  <body data-state="envelope">
+    <canvas id="scene-canvas" aria-label="二〇二七新年三维烟花夜空"></canvas>
+    <canvas id="fallback-canvas" hidden aria-hidden="true"></canvas>
+
+    <header id="top-bar">
+      <button
+        id="btn-audio"
+        type="button"
+        class="audio-btn"
+        aria-pressed="false"
+        aria-label="切换声音开关"
+      >
+        <svg
+          class="icon-sound-on"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M18.8 5.5a9.5 9.5 0 0 1 0 13" />
+        </svg>
+        <svg
+          class="icon-sound-off"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+          <path d="m21 9-6 6" />
+          <path d="m15 9 6 6" />
+        </svg>
+        <span id="audio-label">声音开</span>
+      </button>
+    </header>
+
+    <section id="envelope-overlay" aria-label="新年贺卡信封">
+      <p class="envelope-kicker">二〇二七 · 新年祝福</p>
+      <button id="btn-open" type="button" class="open-btn">
+        <span class="open-btn-text">轻点拆封</span>
+      </button>
+    </section>
+
+    <main id="card-overlay" aria-live="polite">
+      <article id="blessing-card" class="blessing-card">
+        <div class="card-corner card-corner-tl" aria-hidden="true"></div>
+        <div class="card-corner card-corner-tr" aria-hidden="true"></div>
+        <div class="card-corner card-corner-bl" aria-hidden="true"></div>
+        <div class="card-corner card-corner-br" aria-hidden="true"></div>
+
+        <p class="salutation">致亲爱的家人与挚友</p>
+        <h1 class="headline">二〇二七 · 新年快乐</h1>
+        <div class="divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-diamond"></span>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="poem">
+          <p>岁序更替，华章日新。</p>
+          <p>愿新的一年，三餐四季温暖相伴，</p>
+          <p>家人安康，万事顺遂，</p>
+          <p>所行皆坦途，所愿皆如期。</p>
+        </div>
+
+        <footer class="card-footer">
+          <span class="signature">二〇二七 · 元旦</span>
+          <svg
+            class="vermilion-seal"
+            viewBox="0 0 64 64"
+            width="38"
+            height="38"
+            role="img"
+            aria-label="新岁印章"
+          >
+            <rect
+              x="4"
+              y="4"
+              width="56"
+              height="56"
+              rx="10"
+              fill="#a8262b"
+              fill-opacity="0.92"
+              stroke="#e58c73"
+              stroke-opacity="0.55"
+              stroke-width="2"
+            />
+            <rect
+              x="8.5"
+              y="8.5"
+              width="47"
+              height="47"
+              rx="6"
+              fill="none"
+              stroke="#f7d594"
+              stroke-opacity="0.38"
+              stroke-width="1"
+            />
+            <text
+              x="32"
+              y="28"
+              text-anchor="middle"
+              fill="#ffefd1"
+              font-size="18"
+              font-weight="700"
+              font-family="Songti SC, Noto Serif SC, STSong, SimSun, serif"
+            >
+              新
+            </text>
+            <text
+              x="32"
+              y="48"
+              text-anchor="middle"
+              fill="#ffefd1"
+              font-size="18"
+              font-weight="700"
+              font-family="Songti SC, Noto Serif SC, STSong, SimSun, serif"
+            >
+              岁
+            </text>
+          </svg>
+        </footer>
+      </article>
+    </main>
+
+    <nav id="action-dock" aria-label="贺卡互动操作">
+      <div class="dock-buttons">
+        <button id="btn-toggle-card" type="button" class="dock-btn">纯享烟花</button>
+        <button id="btn-salvo" type="button" class="dock-btn dock-btn-primary">再放一轮</button>
+        <button id="btn-replay" type="button" class="dock-btn">重看拆封</button>
+      </div>
+      <p id="sky-hint" class="sky-hint">轻点或滑动夜空，绽放新年烟花</p>
+    </nav>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
