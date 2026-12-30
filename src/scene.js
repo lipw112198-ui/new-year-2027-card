@@ -3,7 +3,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import serif2027 from './assets/luxury_serif_2027.json';
+import serif2027 from './assets/songti_2027.json';
 
 const MAX_SPARKS = 850;
 const TRAIL_LEN = 10;
@@ -11,10 +11,10 @@ const MAX_ROCKETS = 24;
 const WATER_BURST_SLOTS = 8;
 
 const GALA_PALETTES = [
-  { head: 0xfff8e6, mid: 0xffd57a, tail: 0xc97b2c }, // 香槟流金
-  { head: 0xfff0e0, mid: 0xff4b5c, tail: 0x991829 }, // 绯红宝石
-  { head: 0xfff4dd, mid: 0xffb85c, tail: 0xb85525 }, // 琥珀暖金
-  { head: 0xfff2ee, mid: 0xf47a8e, tail: 0x8f2940 }, // 玫瑰金绯
+  { head: 0xffffff, mid: 0xdce8ff, tail: 0x6c86b8 }, // 月白银瀑
+  { head: 0xfff0f2, mid: 0xff465e, tail: 0x8f1529 }, // 朱砂绯红
+  { head: 0xf4f9ff, mid: 0x8ec0ff, tail: 0x355c9e }, // 冰蓝星辉
+  { head: 0xfff2f6, mid: 0xf08ea8, tail: 0x7c2d4a }, // 绯樱雾粉
 ];
 
 /**
@@ -108,9 +108,9 @@ function createStarFlareTexture() {
   const cy = 128;
 
   const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, 52);
-  core.addColorStop(0.0, 'rgba(255, 253, 244, 1.0)');
-  core.addColorStop(0.14, 'rgba(255, 232, 174, 0.88)');
-  core.addColorStop(0.45, 'rgba(255, 192, 102, 0.16)');
+  core.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+  core.addColorStop(0.14, 'rgba(218, 234, 255, 0.82)');
+  core.addColorStop(0.45, 'rgba(148, 184, 240, 0.14)');
   core.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = core;
   ctx.fillRect(0, 0, 256, 256);
@@ -119,11 +119,11 @@ function createStarFlareTexture() {
     const grad = horizontal
       ? ctx.createLinearGradient(cx - len, cy, cx + len, cy)
       : ctx.createLinearGradient(cx, cy - len, cx, cy + len);
-    grad.addColorStop(0.0, 'rgba(255, 224, 152, 0)');
-    grad.addColorStop(0.34, 'rgba(255, 236, 184, 0.45)');
-    grad.addColorStop(0.5, 'rgba(255, 254, 246, 1.0)');
-    grad.addColorStop(0.66, 'rgba(255, 236, 184, 0.45)');
-    grad.addColorStop(1.0, 'rgba(255, 224, 152, 0)');
+    grad.addColorStop(0.0, 'rgba(196, 220, 255, 0)');
+    grad.addColorStop(0.34, 'rgba(220, 236, 255, 0.42)');
+    grad.addColorStop(0.5, 'rgba(255, 255, 255, 1.0)');
+    grad.addColorStop(0.66, 'rgba(220, 236, 255, 0.42)');
+    grad.addColorStop(1.0, 'rgba(196, 220, 255, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
     if (horizontal) {
@@ -139,8 +139,8 @@ function createStarFlareTexture() {
     ctx.fill();
   };
 
-  drawRay(true, 124, 4.6);
-  drawRay(false, 124, 4.6);
+  drawRay(true, 124, 4.4);
+  drawRay(false, 124, 4.4);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -148,7 +148,7 @@ function createStarFlareTexture() {
 }
 
 /**
- * 程序化高定暗夜丝绸压纹纸贴图 + 烫金双线框凹凸贴图
+ * 程序化高定暗夜丝绸压纹纸贴图 + 银丝双线框凹凸贴图
  */
 function createSilkEnvelopeTextures() {
   const size = 512;
@@ -164,9 +164,9 @@ function createSilkEnvelopeTextures() {
 
   // 曜石午夜蓝底色
   const bg = c.createLinearGradient(0, 0, size, size);
-  bg.addColorStop(0, '#0f1830');
-  bg.addColorStop(0.5, '#0b1224');
-  bg.addColorStop(1, '#121d38');
+  bg.addColorStop(0, '#101b36');
+  bg.addColorStop(0.5, '#0b1328');
+  bg.addColorStop(1, '#132040');
   c.fillStyle = bg;
   c.fillRect(0, 0, size, size);
 
@@ -175,16 +175,16 @@ function createSilkEnvelopeTextures() {
 
   // 细腻丝绸织纹（水平 + 垂直交织）
   for (let y = 0; y < size; y += 2) {
-    const shade = (Math.sin(y * 0.45) * 0.5 + 0.5) * 0.04;
-    c.fillStyle = `rgba(255, 240, 210, ${shade.toFixed(3)})`;
+    const shade = (Math.sin(y * 0.45) * 0.5 + 0.5) * 0.036;
+    c.fillStyle = `rgba(218, 232, 255, ${shade.toFixed(3)})`;
     c.fillRect(0, y, size, 1);
     const bv = Math.round(118 + Math.sin(y * 0.9) * 14);
     b.fillStyle = `rgb(${bv},${bv},${bv})`;
     b.fillRect(0, y, size, 1);
   }
   for (let x = 0; x < size; x += 3) {
-    const shade = (Math.cos(x * 0.37) * 0.5 + 0.5) * 0.025;
-    c.fillStyle = `rgba(180, 200, 240, ${shade.toFixed(3)})`;
+    const shade = (Math.cos(x * 0.37) * 0.5 + 0.5) * 0.024;
+    c.fillStyle = `rgba(196, 216, 248, ${shade.toFixed(3)})`;
     c.fillRect(x, 0, 1, size);
   }
 
@@ -192,15 +192,15 @@ function createSilkEnvelopeTextures() {
   for (let i = 0; i < 650; i++) {
     const x = Math.random() * size;
     const y = Math.random() * size;
-    c.fillStyle = i % 2 === 0 ? 'rgba(255,244,220,0.03)' : 'rgba(0,0,0,0.06)';
+    c.fillStyle = i % 2 === 0 ? 'rgba(218,232,255,0.03)' : 'rgba(0,0,0,0.06)';
     c.fillRect(x, y, 1 + Math.random() * 5, 1);
   }
 
-  // 装饰艺术双层香槟烫金边饰（细微压纹）
-  c.strokeStyle = 'rgba(245, 208, 134, 0.34)';
+  // 装饰艺术双层铂银边饰（细微压纹）
+  c.strokeStyle = 'rgba(220, 232, 252, 0.34)';
   c.lineWidth = 2;
   c.strokeRect(22, 22, size - 44, size - 44);
-  c.strokeStyle = 'rgba(245, 208, 134, 0.16)';
+  c.strokeStyle = 'rgba(220, 232, 252, 0.15)';
   c.lineWidth = 1;
   c.strokeRect(32, 32, size - 64, size - 64);
 
@@ -227,21 +227,21 @@ function createWaxSealTexture() {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 512);
 
-  // 内嵌精致双圈金纹
-  ctx.strokeStyle = 'rgba(255, 226, 158, 0.78)';
+  // 内嵌精致双圈素银纹
+  ctx.strokeStyle = 'rgba(236, 243, 255, 0.72)';
   ctx.lineWidth = 9;
   ctx.beginPath();
   ctx.arc(256, 256, 198, 0, Math.PI * 2);
   ctx.stroke();
 
-  ctx.strokeStyle = 'rgba(255, 234, 186, 0.36)';
+  ctx.strokeStyle = 'rgba(236, 243, 255, 0.32)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(256, 256, 176, 0, Math.PI * 2);
   ctx.stroke();
 
-  // 压印烫金「福」
-  ctx.fillStyle = '#ffebc0';
+  // 压印月白「福」
+  ctx.fillStyle = '#f7f9ff';
   ctx.shadowColor = 'rgba(32, 3, 6, 0.72)';
   ctx.shadowBlur = 10;
   ctx.shadowOffsetY = 4;
@@ -262,34 +262,34 @@ function createInnerCardTexture() {
   canvas.height = 340;
   const ctx = canvas.getContext('2d');
 
-  // 暖象牙棉纸香槟金渐变
+  // 宣纸月白棉纸渐变
   const grad = ctx.createLinearGradient(0, 0, 512, 340);
-  grad.addColorStop(0.0, '#fff7e5');
-  grad.addColorStop(0.55, '#f2dfb8');
-  grad.addColorStop(1.0, '#dfc188');
+  grad.addColorStop(0.0, '#fafbfe');
+  grad.addColorStop(0.55, '#edf1f8');
+  grad.addColorStop(1.0, '#dce4f1');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 340);
 
   // 细微棉纸纹理
   for (let i = 0; i < 400; i++) {
-    ctx.fillStyle = i % 2 === 0 ? 'rgba(130, 88, 36, 0.03)' : 'rgba(255, 255, 255, 0.06)';
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(68, 86, 118, 0.03)' : 'rgba(255, 255, 255, 0.08)';
     ctx.fillRect(Math.random() * 512, Math.random() * 340, 2, 2);
   }
 
-  ctx.strokeStyle = 'rgba(156, 98, 36, 0.42)';
+  ctx.strokeStyle = 'rgba(78, 96, 128, 0.34)';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(24, 24, 464, 292);
-  ctx.strokeStyle = 'rgba(142, 25, 34, 0.25)';
+  ctx.strokeStyle = 'rgba(148, 24, 36, 0.24)';
   ctx.lineWidth = 1.2;
   ctx.strokeRect(36, 36, 440, 268);
 
-  ctx.fillStyle = '#7c1a22';
+  ctx.fillStyle = '#8a1a24';
   ctx.font = '600 62px "Songti SC", "Noto Serif SC", "STSong", "SimSun", serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('二〇二七', 256, 142);
 
-  ctx.fillStyle = '#6c4218';
+  ctx.fillStyle = '#3b465c';
   ctx.font = '500 30px "Songti SC", "Noto Serif SC", "STSong", "SimSun", serif';
   ctx.fillText('岁岁平安 · 万事顺遂', 256, 214);
 
@@ -358,14 +358,14 @@ class FallbackGala2D {
     ctx.fillStyle = '#040712';
     ctx.fillRect(0, 0, this.width, this.height);
     for (const s of this.stars) {
-      ctx.fillStyle = `rgba(255,238,200,${(0.35 + 0.45 * Math.sin(now * 0.002 + s.phase)).toFixed(2)})`;
+      ctx.fillStyle = `rgba(226,238,255,${(0.35 + 0.45 * Math.sin(now * 0.002 + s.phase)).toFixed(2)})`;
       ctx.beginPath();
       ctx.arc(s.x * this.width, s.y * this.height, s.r, 0, Math.PI * 2);
       ctx.fill();
     }
     if (this.state === 'revealed') {
-      ctx.fillStyle = '#ffebbf';
-      ctx.font = `400 ${Math.min(116, this.width * 0.22)}px "Songti SC", Georgia, serif`;
+      ctx.fillStyle = '#f4f7ff';
+      ctx.font = `200 ${Math.min(116, this.width * 0.22)}px "Songti SC", "Noto Serif SC", Georgia, serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('2027', this.width / 2, this.pureSky ? this.height * 0.42 : this.height * 0.24);
@@ -471,24 +471,24 @@ export class NewYearScene {
 
     this.buildEnvironmentMap();
 
-    // 晚宴级三点灯光 + 4 盏动态烟花反射点光
-    this.scene.add(new THREE.AmbientLight(0x3a322d, 0.62));
+    // 月夜冷奢三点灯光 + 4 盏动态烟花反射点光
+    this.scene.add(new THREE.AmbientLight(0x283248, 0.72));
 
-    this.keyLight = new THREE.DirectionalLight(0xffe9c2, 2.25);
+    this.keyLight = new THREE.DirectionalLight(0xf0f5ff, 2.15);
     this.keyLight.position.set(4.8, 6.6, 8.8);
     this.scene.add(this.keyLight);
 
-    this.rimLight = new THREE.DirectionalLight(0xffa458, 1.15);
+    this.rimLight = new THREE.DirectionalLight(0x9cb8ec, 1.15);
     this.rimLight.position.set(-6.2, -1.6, 4.6);
     this.scene.add(this.rimLight);
 
-    this.movingSpecLight = new THREE.PointLight(0xffe3ac, 9.5, 20, 1.55);
+    this.movingSpecLight = new THREE.PointLight(0xeef4ff, 8.5, 20, 1.55);
     this.movingSpecLight.position.set(0, 2.2, 4.8);
     this.scene.add(this.movingSpecLight);
 
     this.flashLights = [];
     for (let i = 0; i < 4; i++) {
-      const light = new THREE.PointLight(0xffd27d, 0, 28, 1.35);
+      const light = new THREE.PointLight(0xdce8ff, 0, 28, 1.35);
       light.position.set(0, 3, 2);
       this.scene.add(light);
       this.flashLights.push({ light, intensity: 0 });
@@ -513,7 +513,7 @@ export class NewYearScene {
       composer.setPixelRatio(pr);
       composer.setSize(w, h);
       composer.addPass(new RenderPass(this.scene, this.camera));
-      this.bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.32, 0.48, 0.85);
+      this.bloomPass = new UnrealBloomPass(new THREE.Vector2(w, h), 0.24, 0.42, 0.9);
       composer.addPass(this.bloomPass);
       composer.addPass(new OutputPass());
       this.composer = composer;
@@ -529,14 +529,14 @@ export class NewYearScene {
     pmrem.compileEquirectangularShader();
 
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0x110e13);
+    envScene.background = new THREE.Color(0x0b101d);
 
     const panels = [
-      { pos: [0, 9, 6], rot: [Math.PI * 0.35, 0, 0], size: [20, 6], color: 0xfff0cc, intensity: 3.1 },
-      { pos: [10, 2, 5], rot: [0, -Math.PI * 0.38, 0], size: [10, 11], color: 0xffca72, intensity: 2.8 },
-      { pos: [-10, -1, 4], rot: [0, Math.PI * 0.38, 0], size: [12, 8], color: 0xff8c42, intensity: 2.0 },
-      { pos: [0, -8, 4], rot: [-Math.PI * 0.42, 0, 0], size: [20, 7], color: 0xff9a52, intensity: 1.4 },
-      { pos: [0, 3, -9], rot: [0, 0, 0], size: [22, 12], color: 0x261a14, intensity: 1.5 },
+      { pos: [0, 9, 6], rot: [Math.PI * 0.35, 0, 0], size: [20, 6], color: 0xf2f6ff, intensity: 2.6 },
+      { pos: [10, 2, 5], rot: [0, -Math.PI * 0.38, 0], size: [10, 11], color: 0xcad8f4, intensity: 2.2 },
+      { pos: [-10, -1, 4], rot: [0, Math.PI * 0.38, 0], size: [12, 8], color: 0x8ea8d8, intensity: 1.5 },
+      { pos: [0, -8, 4], rot: [-Math.PI * 0.42, 0, 0], size: [20, 7], color: 0xdbe4f5, intensity: 1.1 },
+      { pos: [0, 3, -9], rot: [0, 0, 0], size: [22, 12], color: 0x111a2e, intensity: 1.4 },
     ];
     panels.forEach((p) => {
       const mat = new THREE.MeshBasicMaterial({
@@ -560,10 +560,10 @@ export class NewYearScene {
       side: THREE.BackSide,
       depthWrite: false,
       uniforms: {
-        uTop: { value: new THREE.Color(0x02040b) },
-        uMid: { value: new THREE.Color(0x070e22) },
-        uHorizon: { value: new THREE.Color(0x1a1320) },
-        uWarmMist: { value: new THREE.Color(0x3a2118) },
+        uTop: { value: new THREE.Color(0x02040a) },
+        uMid: { value: new THREE.Color(0x070f22) },
+        uHorizon: { value: new THREE.Color(0x10192f) },
+        uMoonMist: { value: new THREE.Color(0x1a2744) },
       },
       vertexShader: `
         varying vec3 vDir;
@@ -576,14 +576,14 @@ export class NewYearScene {
         uniform vec3 uTop;
         uniform vec3 uMid;
         uniform vec3 uHorizon;
-        uniform vec3 uWarmMist;
+        uniform vec3 uMoonMist;
         varying vec3 vDir;
         void main() {
           float h = clamp(vDir.y * 0.5 + 0.5, 0.0, 1.0);
           vec3 col = mix(uHorizon, uMid, smoothstep(0.32, 0.62, h));
           col = mix(col, uTop, smoothstep(0.58, 0.96, h));
           float mist = exp(-pow((vDir.y + 0.08) * 5.2, 2.0));
-          col += uWarmMist * mist * 0.36;
+          col += uMoonMist * mist * 0.34;
           gl_FragColor = vec4(col, 1.0);
         }
       `,
@@ -598,9 +598,9 @@ export class NewYearScene {
     const sizes = new Float32Array(count);
     const phases = new Float32Array(count);
     const palette = [
-      new THREE.Color(0xfff8ea),
-      new THREE.Color(0xffe1ad),
-      new THREE.Color(0xdbe6ff),
+      new THREE.Color(0xffffff),
+      new THREE.Color(0xdce8ff),
+      new THREE.Color(0xbcd0f4),
     ];
 
     for (let i = 0; i < count; i++) {
@@ -673,14 +673,14 @@ export class NewYearScene {
   }
 
   /**
-   * 午夜微澜镜面海平面：实时倒映「2027」暖金光柱与最多 8 朵绽放烟花
+   * 午夜微澜镜面海平面：实时倒映「2027」月白银柱与最多 8 朵绽放烟花
    */
   buildMirrorWater() {
     this.waterBursts = [];
     for (let i = 0; i < WATER_BURST_SLOTS; i++) {
       this.waterBursts.push({
         pos: new THREE.Vector2(0, 0),
-        col: new THREE.Color(0xffd27d),
+        col: new THREE.Color(0xdce8ff),
         pow: 0,
       });
     }
@@ -729,15 +729,15 @@ export class NewYearScene {
           float ripple = w1 * 0.45 + w2 * 0.35 + w3 * 0.2;
           float sparkMask = smoothstep(0.12, 0.92, ripple * 0.5 + 0.5);
 
-          // 基底暗夜海水
-          vec3 water = mix(vec3(0.015, 0.024, 0.052), vec3(0.045, 0.038, 0.062), distZ * 0.85);
-          water += vec3(0.08, 0.055, 0.04) * pow(1.0 - distZ, 2.6) * 0.28;
+          // 基底暗夜海水（冷银深海蓝）
+          vec3 water = mix(vec3(0.014, 0.024, 0.056), vec3(0.032, 0.048, 0.090), distZ * 0.85);
+          water += vec3(0.05, 0.072, 0.115) * pow(1.0 - distZ, 2.6) * 0.28;
 
-          // 中央「2027」香槟金波光倒影柱
+          // 中央「2027」月白银霜波光倒影柱
           float rx = vWorld.x + ripple * 0.24;
           float col2027 = exp(-pow(rx / 2.65, 2.0)) * (0.28 + 0.72 * sparkMask);
           float zBand = exp(-pow((vWorld.z + 4.5) / 14.0, 2.0));
-          water += vec3(0.96, 0.76, 0.42) * col2027 * zBand * (0.22 + uCenterGlow * 0.28) * uReveal;
+          water += vec3(0.76, 0.85, 0.98) * col2027 * zBand * (0.20 + uCenterGlow * 0.26) * uReveal;
 
           // 8 路实时烟花水面光影倒影
           for (int i = 0; i < ${WATER_BURST_SLOTS}; i++) {
@@ -813,13 +813,13 @@ export class NewYearScene {
       side: THREE.DoubleSide,
     });
 
-    const satinGoldMat = new THREE.MeshStandardMaterial({
-      color: 0xf4cf84,
-      metalness: 0.92,
-      roughness: 0.22,
-      emissive: 0x3b2408,
-      emissiveIntensity: 0.25,
-      envMapIntensity: 1.6,
+    const satinSilverMat = new THREE.MeshStandardMaterial({
+      color: 0xdde6f7,
+      metalness: 0.82,
+      roughness: 0.2,
+      emissive: 0x263450,
+      emissiveIntensity: 0.34,
+      envMapIntensity: 1.55,
     });
 
     // 厚实背板
@@ -827,14 +827,14 @@ export class NewYearScene {
     backBody.position.z = -0.14;
     this.envelopeGroup.add(backBody);
 
-    // 内部暖象牙棉纸鎏金邀请函
+    // 内部宣纸月白棉纸邀请函
     const innerTex = createInnerCardTexture();
     const innerMat = new THREE.MeshStandardMaterial({
       map: innerTex,
       roughness: 0.44,
-      metalness: 0.16,
-      emissive: 0x3d2810,
-      emissiveIntensity: 0.22,
+      metalness: 0.1,
+      emissive: 0x1b2334,
+      emissiveIntensity: 0.18,
     });
     this.innerCard = new THREE.Mesh(new THREE.BoxGeometry(W * 0.87, H * 0.83, 0.04), innerMat);
     this.innerCard.position.set(0, -0.02, -0.03);
@@ -859,12 +859,12 @@ export class NewYearScene {
     bottomFlap.position.z = 0.092;
     this.envelopeGroup.add(bottomFlap);
 
-    // 纤细香槟烫金包边
+    // 纤细铂银包边
     const addEdge = (a, b, radius = 0.022) => {
       const start = new THREE.Vector3(...a);
       const end = new THREE.Vector3(...b);
       const diff = new THREE.Vector3().subVectors(end, start);
-      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, diff.length(), 10), satinGoldMat);
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, diff.length(), 10), satinSilverMat);
       cyl.position.copy(start).addScaledVector(diff, 0.5);
       cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), diff.normalize());
       return cyl;
@@ -918,26 +918,26 @@ export class NewYearScene {
 
     const sealFaceMat = new THREE.MeshStandardMaterial({
       map: createWaxSealTexture(),
-      metalness: 0.34,
-      roughness: 0.32,
+      metalness: 0.26,
+      roughness: 0.34,
       emissive: 0x35090d,
-      emissiveIntensity: 0.34,
+      emissiveIntensity: 0.32,
     });
     const sealFrontFace = new THREE.Mesh(new THREE.CircleGeometry(0.40, 40), sealFaceMat);
     sealFrontFace.position.z = 0.068;
     this.sealGroup.add(sealFrontFace);
 
-    const sealRim = new THREE.Mesh(new THREE.TorusGeometry(0.405, 0.026, 14, 48), satinGoldMat);
+    const sealRim = new THREE.Mesh(new THREE.TorusGeometry(0.405, 0.024, 14, 48), satinSilverMat);
     sealRim.position.z = 0.056;
     this.sealGroup.add(sealRim);
 
     this.flapPivot.add(this.sealGroup);
     this.envelopeGroup.add(this.flapPivot);
 
-    // 极克制暖金背光晕
+    // 极克制月白银霜背光晕
     this.envelopeHalo = new THREE.Sprite(
       new THREE.SpriteMaterial({
-        map: createSoftGlowTexture('rgba(255, 224, 152, 0.34)', 'rgba(208, 128, 62, 0.13)', 'rgba(142, 25, 34, 0.03)'),
+        map: createSoftGlowTexture('rgba(218, 232, 255, 0.28)', 'rgba(128, 158, 214, 0.10)', 'rgba(54, 78, 130, 0.02)'),
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
@@ -958,60 +958,58 @@ export class NewYearScene {
   }
 
   /**
-   * 高奢 Didone 细衬线珠宝级雕塑「2027」+ 天体星盘金环 + 香槟气泡星尘 + 钻石星芒
+   * 思源宋体极细（Noto Serif SC ExtraLight）素瓷铂银雕塑「2027」+ 素银星盘细环 + 月白星尘 + 钻石星芒
    */
   buildLuxurySerif2027() {
     this.yearGroup = new THREE.Group();
     this.yearGroup.visible = false;
 
-    const unitScale = 0.0195; // 82 * 0.0195 ≈ 1.60 高度
-    const tracking = 0.24; // 优雅宽松的杂志字距
+    const unitScale = 0.0215; // 73.7 * 0.0215 ≈ 1.58 高度
+    const tracking = 0.30; // 舒朗清透的宋体杂志字距
     const chars = ['2', '0', '2', '7'];
 
-    // 双材质珠宝切面：18K 浅香槟白金正面 + 温润玫瑰暖金倒角侧壁
+    // 双材质冷奢切面：通透素瓷月白正面 + 细腻铂银倒角侧壁
     this.yearFrontMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffecc2,
-      metalness: 0.92,
-      roughness: 0.15,
+      color: 0xeef3fc,
+      metalness: 0.28,
+      roughness: 0.22,
       clearcoat: 1.0,
       clearcoatRoughness: 0.08,
-      emissive: 0x3b240c,
-      emissiveIntensity: 0.3,
-      envMapIntensity: 2.05,
+      emissive: 0x425474,
+      emissiveIntensity: 0.28,
+      envMapIntensity: 1.55,
     });
     this.yearBevelMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe6a858,
-      metalness: 0.95,
-      roughness: 0.12,
+      color: 0xc4d2ec,
+      metalness: 0.74,
+      roughness: 0.16,
       clearcoat: 0.9,
       clearcoatRoughness: 0.1,
-      emissive: 0x6e3b10,
-      emissiveIntensity: 0.52,
-      envMapIntensity: 2.2,
+      emissive: 0x263550,
+      emissiveIntensity: 0.24,
+      envMapIntensity: 1.75,
     });
 
     const glyphGroup = new THREE.Group();
     let cursorX = 0;
-    const digitAnchors = [];
 
     chars.forEach((ch, idx) => {
       const g = serif2027[ch];
       const shapes = parseDidoneToShapes(g.d, unitScale);
       const geo = new THREE.ExtrudeGeometry(shapes, {
-        depth: 0.14,
+        depth: 0.055,
         bevelEnabled: true,
-        bevelThickness: 0.036,
-        bevelSize: 0.018,
-        bevelSegments: 5,
+        bevelThickness: 0.014,
+        bevelSize: 0.008,
+        bevelSegments: 4,
         curveSegments: 22,
       });
       geo.computeBoundingBox();
       const mesh = new THREE.Mesh(geo, [this.yearFrontMat, this.yearBevelMat]);
-      mesh.position.set(cursorX, 0, idx % 2 === 0 ? 0.05 : -0.05);
+      mesh.position.set(cursorX, 0, idx % 2 === 0 ? 0.025 : -0.025);
       glyphGroup.add(mesh);
 
       const adv = g.advanceWidth * unitScale;
-      digitAnchors.push({ x: cursorX + adv * 0.5, w: adv, h: 1.6, z: mesh.position.z });
       cursorX += adv + (idx < chars.length - 1 ? tracking : 0);
     });
 
@@ -1022,22 +1020,22 @@ export class NewYearScene {
     glyphGroup.position.set(-center.x, -center.y, -center.z);
     this.yearGroup.add(glyphGroup);
 
-    // 背后 3 道极细天体星盘香槟金环（慢速反向优雅旋转）
+    // 背后 3 道极细素银天体星盘环（慢速反向优雅旋转）
     this.astrolabeGroup = new THREE.Group();
     this.astrolabeGroup.position.set(0, 0, -0.45);
     const ringMat = new THREE.MeshStandardMaterial({
-      color: 0xf4cf84,
-      metalness: 0.94,
-      roughness: 0.2,
-      emissive: 0x5c3810,
-      emissiveIntensity: 0.42,
+      color: 0xdce6fa,
+      metalness: 0.65,
+      roughness: 0.22,
+      emissive: 0x465a80,
+      emissiveIntensity: 0.45,
       transparent: true,
-      opacity: 0.58,
+      opacity: 0.4,
     });
     const ringSpecs = [
-      { r: 2.38, t: 0.0085, arc: Math.PI * 1.66, rot: [0.76, -0.14, 0.36], speed: 0.085 },
-      { r: 2.66, t: 0.007, arc: Math.PI * 1.24, rot: [-0.88, 0.16, -0.78], speed: -0.06 },
-      { r: 2.18, t: 0.008, arc: Math.PI * 2.0, rot: [1.18, 0.12, 0.2], speed: 0.105 },
+      { r: 2.36, t: 0.0068, arc: Math.PI * 1.66, rot: [0.76, -0.14, 0.36], speed: 0.085 },
+      { r: 2.64, t: 0.0056, arc: Math.PI * 1.24, rot: [-0.88, 0.16, -0.78], speed: -0.06 },
+      { r: 2.16, t: 0.0062, arc: Math.PI * 2.0, rot: [1.18, 0.12, 0.2], speed: 0.105 },
     ];
     this.astrolabeRings = ringSpecs.map((rs) => {
       const m = new THREE.Mesh(new THREE.TorusGeometry(rs.r, rs.t, 8, 128, rs.arc), ringMat);
@@ -1047,28 +1045,28 @@ export class NewYearScene {
     });
     this.yearGroup.add(this.astrolabeGroup);
 
-    // 极克制柔和香槟背景雾光
+    // 极克制柔和月白背景雾光
     this.yearGlow = new THREE.Sprite(
       new THREE.SpriteMaterial({
-        map: createSoftGlowTexture('rgba(255, 224, 152, 0.24)', 'rgba(220, 142, 62, 0.08)', 'rgba(142, 25, 34, 0.02)'),
+        map: createSoftGlowTexture('rgba(218, 232, 255, 0.18)', 'rgba(136, 168, 224, 0.06)', 'rgba(60, 86, 140, 0.01)'),
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        opacity: 0.65,
+        opacity: 0.52,
       }),
     );
     this.yearGlow.scale.set(9.0, 4.4, 1);
     this.yearGlow.position.set(0, 0, -0.7);
     this.yearGroup.add(this.yearGlow);
 
-    // 650 颗香槟气泡微尘（轻盈环绕，绝不遮挡细衬线轮廓）
+    // 650 颗月白银霜星尘（轻盈环绕，绝不遮挡宋体清瘦轮廓）
     const dCount = 650;
     const dPos = new Float32Array(dCount * 3);
     const dCol = new Float32Array(dCount * 3);
     const dSize = new Float32Array(dCount);
     const dAlpha = new Float32Array(dCount);
     this.champagneMeta = [];
-    const cPal = [new THREE.Color(0xfff6e0), new THREE.Color(0xffd782), new THREE.Color(0xf2b56e)];
+    const cPal = [new THREE.Color(0xffffff), new THREE.Color(0xdbe8ff), new THREE.Color(0xb8cef5)];
     for (let i = 0; i < dCount; i++) {
       const tx = (Math.random() - 0.5) * 6.2;
       const ty = (Math.random() - 0.5) * 2.4;
@@ -1080,13 +1078,13 @@ export class NewYearScene {
         tx, ty, tz, sx, sy, sz,
         phase: Math.random() * 6.28,
         speed: 0.6 + Math.random() * 1.2,
-        baseSize: 1.0 + Math.pow(Math.random(), 2.2) * 2.6,
+        baseSize: 0.85 + Math.pow(Math.random(), 2.4) * 2.0,
       });
       const cc = cPal[i % 3];
       const i3 = i * 3;
       dPos[i3] = sx; dPos[i3 + 1] = sy; dPos[i3 + 2] = sz;
       dCol[i3] = cc.r; dCol[i3 + 1] = cc.g; dCol[i3 + 2] = cc.b;
-      dSize[i] = 1.6; dAlpha[i] = 0;
+      dSize[i] = 1.4; dAlpha[i] = 0;
     }
     const dGeo = new THREE.BufferGeometry();
     dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
@@ -1122,22 +1120,22 @@ export class NewYearScene {
           float d = length(gl_PointCoord - vec2(0.5));
           if (d > 0.5) discard;
           float g = pow(1.0 - d * 2.0, 2.2);
-          gl_FragColor = vec4(vColor * 1.15, g * vAlpha);
+          gl_FragColor = vec4(vColor * 1.12, g * vAlpha);
         }
       `,
     });
     this.yearDustPoints = new THREE.Points(dGeo, this.yearDustMat);
     this.yearGroup.add(this.yearDustPoints);
 
-    // 6 枚珠宝切面四角星芒（✦）轻盈闪烁于衬线转折点
+    // 6 枚纤巧月白钻石星芒（✦）轻盈闪烁于宋体起收笔转折点
     const flareTex = createStarFlareTexture();
     const flareCoords = [
-      [-1.95, 0.72, 0.16],
-      [-1.34, -0.74, 0.16],
-      [-0.36, 0.62, 0.08],
-      [0.48, -0.72, 0.16],
-      [1.06, 0.68, 0.16],
-      [2.16, 0.74, 0.08],
+      [-2.08, 0.62, 0.12],
+      [-1.56, -0.68, 0.12],
+      [-0.46, 0.68, 0.08],
+      [0.58, -0.68, 0.12],
+      [1.18, 0.62, 0.12],
+      [2.16, 0.72, 0.08],
     ];
     this.yearFlares = flareCoords.map((pt, idx) => {
       const sp = new THREE.Sprite(
@@ -1150,7 +1148,7 @@ export class NewYearScene {
         }),
       );
       sp.position.set(pt[0], pt[1], pt[2]);
-      const baseScale = 0.48 + (idx % 3) * 0.14;
+      const baseScale = 0.34 + (idx % 3) * 0.1;
       sp.scale.set(baseScale, baseScale, 1);
       this.yearGroup.add(sp);
       return { sprite: sp, baseScale, phase: idx * 1.18, speed: 1.4 + (idx % 3) * 0.4 };
@@ -1170,9 +1168,9 @@ export class NewYearScene {
     const a = this.yearAssembly;
     const ease = 1 - Math.pow(1 - a, 3);
 
-    this.yearFrontMat.emissiveIntensity = 0.28 + this.yearFlashBoost * 0.36;
-    this.yearBevelMat.emissiveIntensity = 0.48 + this.yearFlashBoost * 0.55;
-    this.yearGlow.material.opacity = 0.62 * ease + this.yearFlashBoost * 0.22;
+    this.yearFrontMat.emissiveIntensity = 0.25 + this.yearFlashBoost * 0.16;
+    this.yearBevelMat.emissiveIntensity = 0.22 + this.yearFlashBoost * 0.24;
+    this.yearGlow.material.opacity = 0.44 * ease + this.yearFlashBoost * 0.16;
 
     if (this.astrolabeRings) {
       for (const r of this.astrolabeRings) {
@@ -1197,7 +1195,7 @@ export class NewYearScene {
       pos[i3 + 2] = THREE.MathUtils.lerp(m.sz, m.tz, ease);
 
       const tw = 0.3 + 0.7 * Math.pow(0.5 + 0.5 * Math.sin(this.elapsed * m.speed * 1.9 + m.phase), 1.8);
-      alphas[i] = ease * tw * (0.58 + this.yearFlashBoost * 0.25);
+      alphas[i] = ease * tw * (0.52 + this.yearFlashBoost * 0.22);
       sizes[i] = m.baseSize * (0.75 + 0.5 * tw);
     }
     posAttr.needsUpdate = true;
@@ -1206,8 +1204,8 @@ export class NewYearScene {
 
     for (const f of this.yearFlares) {
       const pulse = Math.pow(0.5 + 0.5 * Math.sin(this.elapsed * f.speed + f.phase), 2.2);
-      f.sprite.material.opacity = ease * (0.14 + 0.82 * pulse) * (1 + this.yearFlashBoost * 0.38);
-      const sc = f.baseScale * (0.58 + 0.65 * pulse + this.yearFlashBoost * 0.25);
+      f.sprite.material.opacity = ease * (0.12 + 0.72 * pulse) * (1 + this.yearFlashBoost * 0.32);
+      const sc = f.baseScale * (0.58 + 0.62 * pulse + this.yearFlashBoost * 0.22);
       f.sprite.scale.set(sc, sc, 1);
     }
   }
@@ -1225,9 +1223,9 @@ export class NewYearScene {
         age: 0, life: 1,
         gravity: 1.8, drag: 0.96,
         flicker: true,
-        headColor: new THREE.Color(0xfff6dc),
-        midColor: new THREE.Color(0xffd27d),
-        tailColor: new THREE.Color(0xb85525),
+        headColor: new THREE.Color(0xffffff),
+        midColor: new THREE.Color(0xdce8ff),
+        tailColor: new THREE.Color(0x6c86b8),
         hx: new Float32Array(TRAIL_LEN),
         hy: new Float32Array(TRAIL_LEN),
         hz: new Float32Array(TRAIL_LEN),
@@ -1295,7 +1293,7 @@ export class NewYearScene {
           if (d > 0.5) discard;
           float core = 1.0 - smoothstep(0.0, 0.32, d);
           float halo = pow(1.0 - d * 2.0, 2.5);
-          gl_FragColor = vec4(mix(vColor, vec3(1.18, 1.08, 0.90), core * 0.42), halo * vAlpha);
+          gl_FragColor = vec4(mix(vColor, vec3(1.12, 1.16, 1.22), core * 0.38), halo * vAlpha);
         }
       `,
     });
@@ -1654,8 +1652,8 @@ export class NewYearScene {
       this.rocketPos[i6 + 4] = r.y - r.vy * 0.065;
       this.rocketPos[i6 + 5] = r.z - r.vz * 0.065;
 
-      this.rocketCol[i6] = 1.4; this.rocketCol[i6 + 1] = 1.25; this.rocketCol[i6 + 2] = 0.85;
-      this.rocketCol[i6 + 3] = 0.25; this.rocketCol[i6 + 4] = 0.14; this.rocketCol[i6 + 5] = 0.04;
+      this.rocketCol[i6] = 1.25; this.rocketCol[i6 + 1] = 1.32; this.rocketCol[i6 + 2] = 1.42;
+      this.rocketCol[i6 + 3] = 0.18; this.rocketCol[i6 + 4] = 0.26; this.rocketCol[i6 + 5] = 0.42;
     }
     for (let i = this.rockets.length - 1; i >= 0; i--) {
       const r = this.rockets[i];
